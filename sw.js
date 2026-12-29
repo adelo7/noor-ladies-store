@@ -1,12 +1,14 @@
-const CACHE_NAME = 'noor-ladies-store-v1';
+const CACHE_NAME = 'noor-ladies-store-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
+  './index-BwjFRZqn.css',
+  './index-CxzQF59m.js',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,13 +36,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-
-  // Skip cross-origin requests except Google Fonts stylesheets/fonts
   const isSameOrigin = url.origin === self.location.origin;
   const isFont = url.hostname.includes('fonts.googleapis.com') || url.hostname.includes('fonts.gstatic.com');
   if (!isSameOrigin && !isFont) return;
 
-  // Network-first for HTML navigations so users get updates online, offline fallback to cached index.html
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(req)
@@ -54,7 +53,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets, icons, JS/CSS bundles, and fonts
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
